@@ -1,0 +1,474 @@
+@font-face {
+  font-family: "OngleipKonkon";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2412-1@1.0/Ownglyph_corncorn-Rg.woff2")
+    format("woff2");
+  font-weight: normal;
+  font-display: swap;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #efeae2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  font-family: "OngleipKonkon", sans-serif;
+}
+
+.portfolio-container {
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-position: center;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  max-width: 1120px;
+  width: 100%;
+  height: 790px;
+  padding: 95px 65px 40px 65px;
+  align-items: flex-start;
+}
+
+.left-section {
+  width: 26%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.skill-title {
+  font-size: 26px;
+  color: #b0a195;
+  margin-bottom: 20px;
+  padding-left: 6px;
+  font-weight: bold;
+  letter-spacing: 1.2px;
+}
+
+.tape-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  margin-bottom: 40px;
+}
+
+.masking-tape-item {
+  background-color: #fcfaf0;
+  color: #434343;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 12px 0;
+  width: 88%;
+  text-align: center;
+  border-left: 4px dashed rgba(0, 0, 0, 0.07);
+  border-right: 4px dashed rgba(0, 0, 0, 0.07);
+  box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.02);
+  cursor: pointer;
+  transition:
+    transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1),
+    box-shadow 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.masking-tape-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 16px rgba(0, 0, 0, 0.3);
+}
+
+.biography-area {
+  width: 41%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+
+.notepad-card {
+  background-color: transparent;
+  width: 100%;
+  max-width: 360px;
+  height: 250px;
+  perspective: 1500px;
+}
+
+.flip-toggle {
+  display: none;
+}
+
+.notepad-card-inner {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+  cursor: pointer;
+}
+
+.flip-toggle:checked + .notepad-card-inner {
+  transform: rotateY(180deg);
+}
+
+.notepad-front,
+.notepad-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 4px;
+  background-color: #fffde8;
+  background-image: linear-gradient(#e5e5e5 1px, transparent 1px);
+  background-size: 100% 28px;
+  border: 1px solid #ebdca5;
+  box-shadow: 2px 6px 16px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 20px;
+}
+
+.card-title {
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 23px;
+  font-weight: 700;
+  color: #111111;
+  letter-spacing: 0.5px;
+}
+
+.notepad-back {
+  transform: rotateY(180deg);
+}
+
+.memo-line-text {
+  font-family: "OngleipKonkon", sans-serif;
+  font-size: 14px;
+  color: #1a1a1a;
+  line-height: 1.8;
+  letter-spacing: 0.5px;
+  text-align: center;
+}
+
+.introduce-area {
+  width: 100%;
+  padding-left: 24px;
+  padding-bottom: 24px;
+}
+
+.introduce-title-text {
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 24px;
+  font-weight: bold;
+  color: #111111;
+  cursor: pointer;
+  outline: none;
+  list-style: none;
+  transition: color 0.2s ease;
+}
+
+.introduce-title-text:hover {
+  color: #555555;
+}
+
+.introduce-title-text::-webkit-details-marker {
+  display: none;
+}
+
+.introduce-area[open] .introduce-paragraph {
+  animation: fadeInUnfold 0.45s ease-out forwards;
+}
+
+.introduce-paragraph {
+  font-family: "OngleipKonkon", sans-serif;
+  font-size: 15.5px;
+  line-height: 1.8;
+  letter-spacing: 0.5px;
+  color: #111111;
+  text-align: left;
+  width: 100%;
+  margin-top: 12px;
+  padding-left: 14px;
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+.paragraph-spacer {
+  height: 10px;
+}
+
+@keyframes fadeInUnfold {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.bullet-align-left {
+  align-items: flex-start !important;
+  padding-left: 24px !important;
+  padding-right: 16px !important;
+}
+
+.ordered-bullet-list {
+  list-style-type: disc;
+  text-align: left;
+  font-family: "OngleipKonkon", sans-serif;
+  color: #111111;
+}
+
+.ordered-bullet-list li {
+  font-size: 13.5px;
+  line-height: 1.4;
+  letter-spacing: 0.4px;
+  margin-bottom: 6px;
+}
+
+.ordered-bullet-list li:last-child {
+  margin-bottom: 0;
+}
+
+.right-section {
+  width: 29%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.profile-img-container {
+  width: 100%;
+  max-width: 215px;
+  aspect-ratio: 215 / 275;
+  background-color: #ffffff;
+  padding: 4.65%;
+  box-shadow: 1px 3px 12px rgba(0, 0, 0, 0.07);
+  transform: rotate(1.5deg);
+  cursor: pointer;
+  transition:
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.4s ease;
+  margin-bottom: 40px;
+}
+
+.profile-img-container:hover {
+  transform: scale(1.12) rotate(0deg);
+  box-shadow: 15px 15px 26px rgba(0, 0, 0, 0.45);
+}
+
+.profile-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-info-box {
+  width: 100%;
+  padding-left: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.profile-name {
+  font-size: 22px;
+  font-weight: bold;
+  color: #111111;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #111111;
+  display: inline-block;
+  width: fit-content;
+  letter-spacing: 0.5px;
+}
+
+.info-row {
+  display: flex;
+  align-items: center;
+  font-size: 17px;
+  color: #111111;
+}
+
+.info-label {
+  font-weight: bold;
+  width: 100px;
+  letter-spacing: 0.3px;
+}
+
+.info-value {
+  flex: 1;
+  padding-bottom: 2px;
+}
+
+.info-value.underline {
+  border-bottom: 1.5px solid #111111;
+}
+
+.email-link {
+  color: #111111;
+  text-decoration: none;
+}
+
+.email-link:hover {
+  color: #111111;
+  text-decoration: underline;
+}
+
+@media (max-width: 1100px) {
+  .notepad-card {
+    height: 270px;
+  }
+  .ordered-bullet-list li {
+    font-size: 12.5px;
+  }
+  .memo-line-text {
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  .info-row {
+    font-size: 15px;
+  }
+  .info-label {
+    width: 85px;
+  }
+}
+
+@media (max-width: 768px) {
+  .portfolio-container {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 100vh;
+    padding: 60px 24px 60px 24px;
+    gap: 0;
+    background-size: cover;
+  }
+
+  .left-section,
+  .biography-area,
+  .right-section {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .right-section {
+    order: 1;
+    margin-bottom: 50px;
+  }
+
+  .biography-area {
+    order: 2;
+    gap: 0;
+  }
+
+  .left-section {
+    order: 3;
+  }
+
+  .biography-area .notepad-card {
+    margin-bottom: 50px;
+  }
+
+  .introduce-area {
+    order: 2;
+    padding-left: 0;
+    max-width: 340px;
+    text-align: left;
+    margin-bottom: 50px;
+  }
+
+  .skill-title {
+    order: 1;
+    width: 100%;
+    text-align: center;
+    padding-left: 0;
+    font-size: 23px;
+    margin-bottom: 16px;
+  }
+
+  .tape-container {
+    order: 2;
+    align-items: center;
+    width: 100%;
+    gap: 12px;
+    margin-bottom: 50px;
+  }
+
+  .left-section .notepad-card {
+    order: 3;
+    margin-top: 0;
+  }
+
+  .profile-img-container {
+    width: 100%;
+    max-width: 190px;
+    aspect-ratio: 190 / 245;
+    margin-bottom: 25px;
+    transform: rotate(0deg);
+  }
+
+  .profile-info-box {
+    align-items: center;
+    padding-left: 0;
+    gap: 12px;
+  }
+
+  .info-row {
+    width: 100%;
+    max-width: 290px;
+    text-align: left;
+    font-size: 17px;
+  }
+
+  .info-label {
+    width: 100px;
+  }
+
+  .introduce-title-text {
+    text-align: center;
+    width: 100%;
+    font-size: 22px;
+  }
+
+  .masking-tape-item {
+    width: 85%;
+    max-width: 280px;
+    font-size: 15px;
+    padding: 10px 0;
+  }
+
+  .notepad-card {
+    max-width: 100%;
+    height: 250px;
+    perspective: 1500px;
+  }
+
+  .notepad-front,
+  .notepad-back {
+    padding: 24px;
+  }
+
+  .ordered-bullet-list li {
+    font-size: 14.5px;
+  }
+
+  .memo-line-text {
+    font-size: 14px;
+    line-height: 2.1;
+  }
+}
